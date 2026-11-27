@@ -1,0 +1,12 @@
+Sala Flash - cómo usarla
+
+Esta carpeta NO funciona abriendo index.html con doble clic. Hay dos formas:
+
+1) Hosting gratuito (la más sencilla): arrastra la carpeta entera a https://app.netlify.com/drop
+   y te dará una dirección web. También sirve GitHub Pages.
+
+2) En tu ordenador, con Python instalado: abre una terminal dentro de esta carpeta, ejecuta
+   python -m http.server 8000
+   y abre http://localhost:8000 en el navegador.
+
+Necesita conexión a internet para cargar el emulador Ruffle.
