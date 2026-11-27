@@ -3,63 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sala Flash</title>
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<title>♡ Sala Flash ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-[hidden]{display:none!important}
-:root{--bg:#1d0b36;--bg2:#2c1250;--ink:#fff4e6;--mute:#c9b6e6;--red:#e8372c;--gold:#ffc83d;--line:#4a2a7a;color-scheme:dark}
+:root{--bg:#ffc4e1;--pink:#ff8fc8;--hot:#ff47ce;--cream:#fffbe6;--lav:#b8a7e8;--lavd:#8f7bd0;--lavl:#e8e0fb;--ink:#6a5448;--link:#ff6fc0;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,var(--bg2),var(--bg));background-color:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5;min-height:100vh}
-.bulbs{height:14px;background:radial-gradient(circle,var(--gold) 0 4px,transparent 5px) 0 50%/28px 14px repeat-x}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px clamp(16px,4vw,48px)}
-.logo{font-family:"Bowlby One",Impact,sans-serif;font-size:clamp(24px,4vw,34px);color:var(--ink);text-decoration:none}
-.logo span{color:var(--red)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-main{max-width:1040px;margin:0 auto;padding:8px clamp(16px,4vw,32px) 56px}
-h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;margin:0 0 12px;line-height:1.1}
-h1{font-size:clamp(30px,6vw,52px)}h2{font-size:clamp(22px,3.5vw,30px)}
-.lead{color:var(--mute);max-width:56ch;margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
-.card{display:block;background:var(--bg2);border:2px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-4px);border-color:var(--gold)}
-.thumb{aspect-ratio:16/9;background:center/cover;display:grid;place-items:center;font-size:64px}
-.card div.t{padding:12px 14px 14px}.card b{display:block;font-size:18px}.card small{color:var(--mute)}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font-family:DotGothic16,"MS Gothic",monospace;font-size:15px;line-height:1.5;
+ background-color:var(--bg);
+ background-image:linear-gradient(rgba(255,255,255,.38) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.38) 1px,transparent 1px),radial-gradient(circle at 20% 30%,rgba(255,255,255,.6) 0 2px,transparent 3px);
+ background-size:22px 22px,22px 22px,140px 140px;
+ padding:14px 10px 30px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(30px,env(safe-area-inset-bottom))}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.frame{max-width:1260px;margin:0 auto;background:linear-gradient(180deg,#f4f0d6,#fde4ee);border:4px solid #ffc9e0;border-radius:18px;padding:12px;box-shadow:0 0 0 3px #fff6 inset}
+.banner{border:3px solid var(--lav);border-radius:10px;padding:26px 16px 22px;text-align:center;margin-bottom:12px;
+ background:radial-gradient(circle at 12% 30%,#fff9 0 3px,transparent 4px) 0 0/90px 70px,radial-gradient(circle at 70% 70%,#fff9 0 2px,transparent 3px) 0 0/70px 60px,linear-gradient(100deg,#ffd6ea,#fff1f7 45%,#ffd0e6 70%,#f0c8f2)}
+.title{margin:0;font:700 clamp(40px,8vw,76px)/1 "Pixelify Sans",monospace;color:#fff;letter-spacing:2px;text-shadow:3px 3px 0 var(--pink),-1px -1px 0 var(--pink),0 0 18px #ff8fc888}
+.title small{font-size:.5em;color:var(--hot);text-shadow:2px 2px 0 #fff}
+.sub{margin:6px 0 0;color:#d9669f}
+.cols{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;gap:12px;align-items:start}
+.box{background:var(--cream);border:3px solid var(--lav);border-radius:8px;padding:12px;position:relative}
+.box+.box{margin-top:12px}
+.col.right .box{background:linear-gradient(180deg,#f1ecff,#fff7ec)}
+.ribbon{text-align:center;color:var(--pink);letter-spacing:5px;font-size:15px;margin:8px 0;border-top:2px dotted var(--lav);border-bottom:2px dotted var(--lav);padding:2px 0;overflow:hidden;white-space:nowrap}
+.pav{width:120px;height:120px;margin:4px auto 6px;border-radius:50%;border:4px solid var(--lav);display:grid;place-items:center;font-size:62px;background:var(--lavl);box-shadow:0 0 0 4px #fff inset}
+.pname{margin:4px 0;text-align:center;font:700 20px "Pixelify Sans",monospace;color:#d9669f;word-break:break-word}
+.stats p{margin:4px 0}
+.stats b{color:#d9669f;font-weight:400}
+.pbtn,.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;padding:8px 10px;background:linear-gradient(180deg,#f3eeff,var(--lav));border:3px solid var(--lavd);border-radius:6px;color:#5a4a8a;font:inherit;font-size:15px;cursor:pointer;text-decoration:none;box-shadow:0 0 0 2px #fff8 inset}
+.pbtn:hover,.btn:hover,.nbtn:hover{background:linear-gradient(180deg,#fff,#d6c9f6)}
+.btn{width:auto;display:inline-flex;margin:0}
+.btn.red{background:linear-gradient(180deg,#ffe3f3,#ff9fd2);border-color:#d9669f;color:#7a2a56}
+.pbtn .av{width:22px;height:22px;font-size:13px}
+.nbtns{display:grid;gap:6px;margin:6px 0}
+.nbtn{display:flex;align-items:center;gap:10px;padding:7px 10px;background:linear-gradient(180deg,#f3eeff,var(--lav));border:3px solid var(--lavd);border-radius:6px;color:#5a4a8a;text-decoration:none;font-size:15px;box-shadow:0 0 0 2px #fff8 inset}
+.nbtn i{font-style:normal;font-size:18px;width:24px;text-align:center}
+.nbtn.on{background:linear-gradient(180deg,#ffe3f3,#ff9fd2);border-color:#d9669f;color:#7a2a56}
+.hello{text-align:center;margin:0 0 6px;font:700 clamp(34px,6vw,50px)/1 "Pixelify Sans",monospace;color:#ffc2e2;-webkit-text-stroke:2px var(--pink);letter-spacing:3px}
+.intro{text-align:center;color:#d9669f;margin:0 auto 4px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.card{display:block;background:#fffdf3;border:3px dotted var(--lavd);border-radius:6px;padding:6px;color:inherit;text-decoration:none;text-align:center;transition:transform .12s}
+.card:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--hot)}
+.thumb{aspect-ratio:16/9;background:center/cover no-repeat #eee;border:2px solid #fff;outline:1px solid var(--lav)}
+.card b{display:block;margin-top:6px;font-weight:400;color:#d9669f;line-height:1.2}
+.card small{color:#a08e80;font-size:12px}
 #player{display:none}body.playing #library{display:none}body.playing #player{display:block}
-.stage{width:100%;max-width:800px;margin:0 auto 20px;aspect-ratio:4/3;background:#000;border:3px solid var(--gold);border-radius:12px;position:relative;overflow:hidden}
+.ptitle{margin:0 0 10px;text-align:center;font:700 clamp(22px,4vw,32px)/1.1 "Pixelify Sans",monospace;color:#d9669f}
+.stage{width:100%;max-width:640px;margin:0 auto 12px;aspect-ratio:4/3;background:#000;border:4px solid var(--lavd);border-radius:6px;position:relative;overflow:hidden}
 .stage>*{position:absolute;inset:0;width:100%;height:100%}
-.cover{display:grid;place-items:center;background:#000 center/cover no-repeat;border:0;cursor:pointer;color:var(--ink);font-size:90px}
-.cover span{background:var(--red);padding:14px 30px;border-radius:999px;font:22px "Bowlby One",Impact,sans-serif;box-shadow:0 6px 0 #8f1d16}
 .stage:fullscreen{max-width:none;margin:0;border:0;border-radius:0;aspect-ratio:auto}
 .stage:fullscreen>*{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,133.33vh,1280px);height:min(75vw,100vh,960px)}
-.msg{display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
-.bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
-.btn{background:var(--line);color:var(--ink);border:0;border-radius:999px;padding:10px 18px;font:800 15px Nunito,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
-.btn:hover{background:#5d3a96}.btn.red{background:var(--red)}.btn.red:hover{background:#ff4a3d}
-.info{max-width:800px;margin:0 auto;color:var(--mute);display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cover{display:grid;place-items:center;background:#000 center/cover no-repeat;border:0;cursor:pointer;color:#fff;font-size:90px}
+.cover span{background:linear-gradient(180deg,#ff9fd2,#ff47ce);padding:10px 26px;border-radius:999px;border:3px solid #fff;font:700 24px "Pixelify Sans",monospace;box-shadow:0 5px 0 #b02b86}
+.msg{display:grid;place-items:center;text-align:center;padding:24px;color:#e8dcf7;background:#000}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .info p{margin:0}
-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-content:start}
-dt{color:var(--gold);font-weight:800}
-dd{margin:0;color:var(--ink)}
-.chip{display:flex;align-items:center;gap:10px;background:var(--bg2);border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font:800 16px Nunito,sans-serif;cursor:pointer}
-.chip:hover{border-color:var(--gold)}
-.av{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font-size:20px;flex:none}
-dialog{background:var(--bg2);color:var(--ink);border:3px solid var(--gold);border-radius:16px;padding:22px;width:min(480px,92vw);max-height:90vh;overflow:auto}
-dialog::backdrop{background:rgba(10,0,25,.75)}
-dialog h2{font-size:24px}
-.plist{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
-.prow{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px}
-.prow.on{border-color:var(--gold)}
-.prow .nm{flex:1;font-weight:800;background:none;border:0;color:inherit;text-align:left;font-size:16px;cursor:pointer;padding:6px}
-.mini{background:var(--line);color:var(--ink);border:0;border-radius:8px;padding:6px 10px;cursor:pointer;font:700 13px Nunito}
-label{display:block;font-weight:800;margin:12px 0 6px}
-input[type=text]{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Nunito}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-content:start;font-size:14px}
+dt{color:#d9669f}dd{margin:0}
+.tip{font-size:13px;margin:0}
+.foot{text-align:center;margin-top:12px;background:linear-gradient(180deg,var(--lavl),#fbe3ee);border-width:4px}
+.foot p{margin:4px 0}
+.av{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font-size:18px;flex:none;border:2px solid #fff}
+dialog{background:var(--cream);color:var(--ink);border:4px solid var(--lav);border-radius:12px;padding:18px;width:min(480px,92vw);max-height:90vh;overflow:auto;font-family:inherit}
+dialog::backdrop{background:rgba(120,60,110,.55)}
+dialog h2{margin:0 0 10px;font:700 24px "Pixelify Sans",monospace;color:#d9669f}
+.plist{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.prow{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--lav);border-radius:8px;padding:6px}
+.prow.on{border-color:var(--hot)}
+.prow .nm{flex:1;background:none;border:0;color:inherit;text-align:left;font:inherit;font-size:16px;cursor:pointer;padding:6px}
+.mini{background:var(--lavl);color:#5a4a8a;border:2px solid var(--lavd);border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+label{display:block;margin:12px 0 6px;color:#d9669f}
+input[type=text]{width:100%;padding:8px 10px;border-radius:6px;border:3px solid var(--lav);background:#fff;color:var(--ink);font:inherit;font-size:16px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button{width:42px;height:42px;border-radius:50%;border:3px solid transparent;font-size:22px;cursor:pointer;background:var(--bg)}
-.opts button.sel{border-color:var(--gold)}
+.opts button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;font-size:21px;cursor:pointer;background:#fff}
+.opts button.sel{border-color:var(--hot)}
 .opts.cols button{font-size:0}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.hint{color:var(--mute);font-size:13px;margin:10px 0 0}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 32px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hint{font-size:13px;margin:10px 0 0;color:#a08e80}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}.col.center{order:1}.col.right{order:2}.col.left{order:3}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
@@ -68,30 +92,63 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 32px}
    window.FIREBASE_CONFIG = {apiKey:"...",authDomain:"...",projectId:"...",appId:"..."}; */
 window.FIREBASE_CONFIG=null;
 </script>
-<div class="bulbs" aria-hidden="true"></div>
-<header>
-  <a class="logo" href="#">Sala <span>Flash</span></a>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="chip" id="gbtn" hidden>Entrar con Google</button><button class="chip" id="chip" aria-haspopup="dialog"></button></div>
-</header>
-<main>
-  <section id="library">
-    <h1>Elige tu juego</h1>
-    <p class="lead">Juegos Flash clásicos que funcionan en el navegador. Cada jugador tiene su perfil y su partida se guarda sola.</p>
-    <div class="grid" id="grid"></div>
-  </section>
-  <section id="player">
-    <h2 id="gtitle"></h2>
-    <div class="stage" id="stage"></div>
-    <div class="bar">
-      <button class="btn" id="full">Pantalla completa</button>
-      <button class="btn" id="restart">Reiniciar juego</button>
-      <a class="btn" href="#">Volver a los juegos</a>
-    </div>
-    <div class="info"><p id="gdesc"></p><dl id="gdl"></dl></div>
-  </section>
-</main>
-<footer>Los juegos Flash se ejecutan con el emulador Ruffle. Los juegos pertenecen a Flipline Studios.</footer>
-<div class="bulbs" aria-hidden="true"></div>
+<div class="frame">
+  <header class="banner">
+    <h1 class="title">sala flash <small>♡</small></h1>
+    <p class="sub">~ juegos flash para jugar en tu navegador ~</p>
+  </header>
+  <div class="cols">
+    <aside class="col left">
+      <section class="box">
+        <div class="pav" id="pav">👤</div>
+        <p class="pname" id="pname"></p>
+        <div class="ribbon" aria-hidden="true">♡ ✿ ♡ ✿ ♡ ✿ ♡ ✿ ♡</div>
+        <div class="stats">
+          <p>Juegos: <b id="gcount"></b></p>
+          <p>Estudio: <b>Flipline</b></p>
+          <p>Partidas: <b>se guardan solas</b></p>
+        </div>
+        <button class="pbtn" id="chip" aria-haspopup="dialog">Cambiar perfil</button>
+        <button class="pbtn" id="gbtn" hidden>Entrar con Google</button>
+      </section>
+    </aside>
+
+    <main class="col center">
+      <section class="box" id="library">
+        <h2 class="hello">¡HOLA!</h2>
+        <p class="intro">bienvenid@ a mi sala de juegos flash ♡ elige un juego, crea tu perfil y tu partida se guardará sola. ¡a jugar!</p>
+        <div class="ribbon" aria-hidden="true">✿ ♡ ✿ ♡ ✿ ♡ ✿ ♡ ✿ ♡ ✿ ♡ ✿ ♡ ✿</div>
+        <div class="grid" id="grid"></div>
+      </section>
+      <section class="box" id="player">
+        <h2 class="ptitle" id="gtitle"></h2>
+        <div class="stage" id="stage"></div>
+        <div class="bar">
+          <button class="btn" id="full">Pantalla completa</button>
+          <button class="btn" id="restart">Reiniciar juego</button>
+          <a class="btn" href="#">Volver a los juegos</a>
+        </div>
+        <div class="ribbon" aria-hidden="true">♡ ✿ ♡ ✿ ♡ ✿ ♡ ✿ ♡ ✿ ♡</div>
+        <div class="info"><p id="gdesc"></p><dl id="gdl"></dl></div>
+      </section>
+    </main>
+
+    <aside class="col right">
+      <section class="box">
+        <div class="ribbon" aria-hidden="true">✿ ♡ menú ♡ ✿</div>
+        <nav class="nbtns" id="nav" aria-label="Juegos"></nav>
+        <div class="ribbon" aria-hidden="true">✿ ♡ ✿ ♡ ✿</div>
+      </section>
+      <section class="box">
+        <p class="tip">♡ consejo: pulsa «Pantalla completa» para jugar en grande. Tu partida se guarda en este navegador.</p>
+      </section>
+    </aside>
+  </div>
+  <footer class="box foot">
+    <p>© 2026 sala flash ♡</p>
+    <p>Los juegos pertenecen a Flipline Studios · Se ejecutan con el emulador Ruffle</p>
+  </footer>
+</div>
 
 <dialog id="dlg">
   <div id="vList">
@@ -112,33 +169,31 @@ window.FIREBASE_CONFIG=null;
     <div class="row" id="eExtra">
       <button class="mini" id="eExp">Exportar partida</button>
       <button class="mini" id="eImp">Importar partida</button>
-      <button class="mini" id="eDel" style="background:#8f1d16">Borrar perfil</button>
+      <button class="mini" id="eDel" style="background:#ffb3c9">Borrar perfil</button>
     </div>
     <p class="hint" id="eHint"></p>
     <input type="file" id="fImp" accept=".json" hidden>
   </div>
 </dialog>
-
-
 <script>
 (function(){
 var GAMES=[
- {id:'papas-wingeria',title:'Papa’s Wingeria',meta:'Estrategia · Flipline Studios',img:'papas-wingeria.jpg',ver:'2.0 (marzo de 2014)',
+ {id:'papas-wingeria',title:'Papa’s Wingeria',meta:'Estrategia · Flipline Studios',img:'thumbs/papas-wingeria.jpg',ver:'2.0 (marzo de 2014)',
   desc:'Te encargas de Papa’s Wingeria: tomas los pedidos, fríes las alitas, las bañas en las salsas de Papa y las sirves con guarnición. Puedes crear tu propio trabajador y vestirlo con ropa de la tienda y de los minijuegos. Se juega con el ratón y sigue las instrucciones del propio juego.'},
- {id:'papas-bakeria',title:'Papa’s Bakeria',meta:'Estrategia · Flipline Studios',img:'papas-bakeria.jpg',ver:'1.0.1 (marzo de 2016)',
+ {id:'papas-bakeria',title:'Papa’s Bakeria',meta:'Estrategia · Flipline Studios',img:'thumbs/papas-bakeria.jpg',ver:'1.0.1 (marzo de 2016)',
   desc:'Te encargas de Papa’s Bakeria, la panadería del centro comercial Whiskview Mall: preparas y horneas tartas y cheesecakes para tus clientes más peculiares. Completa tareas para ganar pegatinas y desbloquear un nuevo atuendo para cada cliente, sirve los especiales del día para conseguir bonos y premios raros, y descubre ingredientes y decoraciones nuevos en cada una de las 12 temporadas festivas. Se juega con el ratón y sigue las instrucciones del propio juego.'},
-{"id": "papas-burgeria", "title": "Papa’s Burgeria", "meta": "Estrategia · Flipline Studios", "img": "papas-burgeria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Te encargas de la nueva hamburguesería de Papa Louie, la secuela del premiado Papa’s Pizzeria: tomas los pedidos, asas las hamburguesas, añades los ingredientes y sirves los bocadillos a los clientes que esperan. Se juega con el ratón y sigue las instrucciones del propio juego."},
-{"id": "papas-cheeseria", "title": "Papa’s Cheeseria", "meta": "Estrategia · Flipline Studios", "img": "papas-cheeseria.jpg", "ver": "1.0.2 (junio de 2015)", "desc": "Te encargas de Papa’s Cheeseria: preparas sándwiches de queso fundido y los sirves con un montón de patatas fritas. Los clientes eligen entre una gran variedad de panes, quesos, ingredientes y salsas, y vas desbloqueando más a medida que juegas. Cocina los sándwiches en la plancha y desbloquea 40 recetas especiales únicas; puedes elegir una como especial del día para ganar recompensas. Se juega con el ratón y sigue las instrucciones del propio juego."},
-{"id": "papas-cupcakeria", "title": "Papa’s Cupcakeria", "meta": "Estrategia · Flipline Studios", "img": "papas-cupcakeria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Te encargas de Papa’s Cupcakeria: eliges los moldes, añades la masa, vigilas el horno y decoras tus cupcakes con coberturas y toppings. Al subir de nivel y conseguir nuevos clientes verás cambiar las estaciones en el pueblo de Frostfield, con nuevas fiestas, ropa y muebles de temporada y toppings desbloqueables, hasta superar los 100 ingredientes. Se juega con el ratón y sigue las instrucciones del propio juego."},
-{"id": "papas-pizzeria", "title": "Papa’s Pizzeria", "meta": "Estrategia · Flipline Studios", "img": "papas-pizzeria.jpg", "ver": "2.0 (marzo de 2014)", "size": "600 × 450", "desc": "Ayudas a Roy a llevar la pizzería mientras Papa Louie está fuera: pones los ingredientes, horneas y sirves las pizzas para ganar propinas y desbloquear nuevos clientes. Se juega con el ratón y sigue las instrucciones del propio juego."},
-{"id": "papas-donuteria", "title": "Papa’s Donuteria", "meta": "Estrategia · Flipline Studios", "img": "papas-donuteria.jpg", "ver": "1.0.2 (junio de 2014)", "desc": "Te encargas del nuevo restaurante de Papa en el parque de atracciones Powder Point, donde sirves montones de deliciosas donuts: eliges la masa y la forma correctas, las fríes, les añades glaseado y rellenos, las terminas con virutas y chorreones y las metes en cajas para tus clientes favoritos. Desbloquea nuevas formas e ingredientes festivos a lo largo del año, mientras esperas a que la montaña rusa Sky Ninja reabra en verano. Se juega con el ratón y sigue las instrucciones del propio juego."},
-{"id": "papas-freezeria", "title": "Papa’s Freezeria", "meta": "Estrategia · Flipline Studios", "img": "papas-freezeria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Empiezas un trabajo tranquilo en una heladería de una isla tropical, pero todo se complica cuando los fieles clientes de Papa Louie llegan a la isla de vacaciones. En esta entrega veraniega de la serie añades ingredientes, mezclas siropes y helado, pones los toppings y sirves los exclusivos helados de Freezeria a los clientes que esperan. Se juega con el ratón y sigue las instrucciones del propio juego."},
-{"id": "papas-hot-doggeria", "title": "Papa’s Hot Doggeria", "meta": "Estrategia · Flipline Studios", "img": "papas-hot-doggeria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Te encargas del puesto de perritos calientes del estadio Griller Stadium, con el mejor asiento de la casa: detrás del mostrador. Asas perritos y salchichas, añades ingredientes y salsas, sirves bebidas y haces palomitas para todos los aficionados del partido. Se juega con el ratón y sigue las instrucciones del propio juego."},
-{"id": "papas-pancakeria", "title": "Papa’s Pancakeria", "meta": "Estrategia · Flipline Studios", "img": "papas-pancakeria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Ayudas a Prudence y Cooper a llevar Papa’s Pancakeria: cocinas y apilas tortitas, tostadas francesas y gofres, con nuevos retos al apilar, colocar toppings y echar el sirope. Después de cada día llega el gran Foodini con su concurso itinerante de minijuegos: solo acepta los tickets especiales que ganas durante la jornada, tiene siete juegos distintos y cada ticket te da la oportunidad de conseguir premios únicos. También se estrena la estación de bebidas desbloqueable, que añade más reto a hacer varias cosas a la vez. Se juega con el ratón y sigue las instrucciones del propio juego."},
-{"id": "papas-taco-mia", "title": "Papa’s Taco Mia!", "meta": "Estrategia · Flipline Studios", "img": "papas-taco-mia.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Papa Louie abre un nuevo restaurante de tacos y te pone al mando. Ayudas a Mitch y Maggie a tomar pedidos, cocinar las carnes y montar los tacos. Desbloquea más de una docena de ingredientes y salsas a medida que subes de rango, y prepara el taco perfecto para clientes nuevos y de siempre. Compra mejoras para tu tienda con las propinas y tu paga semanal, y afronta el reto extra de servir a los exigentes clientes «Closer» al final de cada día. Si impresionas a la nueva crítica gastronómica, ganas un Lazo Azul que te da mejores propinas. Además puedes conseguir hasta 60 insignias por logros como usar ciertos ingredientes, sacar buenas puntuaciones en cada estación o servir a ciertos clientes. Se juega con el ratón y sigue las instrucciones del propio juego."},
-{"id": "papas-sushiria", "title": "Papa’s Sushiria", "meta": "Estrategia · Flipline Studios", "img": "papas-sushiria.jpg", "ver": "1.0.1 (diciembre de 2016)", "desc": "Cortas y sirves el mejor sushi de la ciudad. Empiezas a trabajar en el nuevo restaurante de Papa en Sakura Bay, donde preparas rollos de sushi y té de burbujas para tus excéntricos clientes. Desbloquea más de 140 ingredientes para todo tipo de combinaciones a lo largo de 12 temporadas festivas. El nuevo sistema de ropa te deja crear los atuendos festivos de tus trabajadores, combinando colores y estilos para subir tu Espíritu Festivo y ganar más propinas. Se juega con el ratón y sigue las instrucciones del propio juego."},
-{"id": "papas-scooperia", "title": "Papa’s Scooperia", "meta": "Estrategia · Flipline Studios", "img": "papas-scooperia.jpg", "ver": "1.0.2 (agosto de 2018)", "desc": "Sirves deliciosos helados con galletas en Papa’s Scooperia. Tu viaje turístico a la gran ciudad se corta cuando pierdes todo tu dinero y tus pertenencias. Atrapado en Oniontown sin dinero para volver a casa, Papa Louie te propone una solución: quedarte y llevar su nueva heladería. Se juega con el ratón y sigue las instrucciones del propio juego."},
-{"id": "papas-pastaria", "title": "Papa’s Pastaria", "meta": "Estrategia · Flipline Studios", "img": "papas-pastaria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Viaja a Portallini y empieza tu carrera como chef de pasta. Te encargas de Papa’s Pastaria: tomas pedidos, cueces los fideos, añades salsas y toppings y tuestas el pan para preparar el plato de pasta perfecto. Como novedad de la serie, abres el comedor del restaurante y contratas a un camarero que te ayude en las jornadas ajetreadas. Al subir de nivel consigues nuevos toppings, conoces a nuevos clientes y vives las estaciones cambiantes del pueblo. Se juega con el ratón y sigue las instrucciones del propio juego."}
+{"id": "papas-burgeria", "title": "Papa’s Burgeria", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-burgeria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Te encargas de la nueva hamburguesería de Papa Louie, la secuela del premiado Papa’s Pizzeria: tomas los pedidos, asas las hamburguesas, añades los ingredientes y sirves los bocadillos a los clientes que esperan. Se juega con el ratón y sigue las instrucciones del propio juego."},
+{"id": "papas-cheeseria", "title": "Papa’s Cheeseria", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-cheeseria.jpg", "ver": "1.0.2 (junio de 2015)", "desc": "Te encargas de Papa’s Cheeseria: preparas sándwiches de queso fundido y los sirves con un montón de patatas fritas. Los clientes eligen entre una gran variedad de panes, quesos, ingredientes y salsas, y vas desbloqueando más a medida que juegas. Cocina los sándwiches en la plancha y desbloquea 40 recetas especiales únicas; puedes elegir una como especial del día para ganar recompensas. Se juega con el ratón y sigue las instrucciones del propio juego."},
+{"id": "papas-cupcakeria", "title": "Papa’s Cupcakeria", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-cupcakeria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Te encargas de Papa’s Cupcakeria: eliges los moldes, añades la masa, vigilas el horno y decoras tus cupcakes con coberturas y toppings. Al subir de nivel y conseguir nuevos clientes verás cambiar las estaciones en el pueblo de Frostfield, con nuevas fiestas, ropa y muebles de temporada y toppings desbloqueables, hasta superar los 100 ingredientes. Se juega con el ratón y sigue las instrucciones del propio juego."},
+{"id": "papas-pizzeria", "title": "Papa’s Pizzeria", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-pizzeria.jpg", "ver": "2.0 (marzo de 2014)", "size": "600 × 450", "desc": "Ayudas a Roy a llevar la pizzería mientras Papa Louie está fuera: pones los ingredientes, horneas y sirves las pizzas para ganar propinas y desbloquear nuevos clientes. Se juega con el ratón y sigue las instrucciones del propio juego."},
+{"id": "papas-donuteria", "title": "Papa’s Donuteria", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-donuteria.jpg", "ver": "1.0.2 (junio de 2014)", "desc": "Te encargas del nuevo restaurante de Papa en el parque de atracciones Powder Point, donde sirves montones de deliciosas donuts: eliges la masa y la forma correctas, las fríes, les añades glaseado y rellenos, las terminas con virutas y chorreones y las metes en cajas para tus clientes favoritos. Desbloquea nuevas formas e ingredientes festivos a lo largo del año, mientras esperas a que la montaña rusa Sky Ninja reabra en verano. Se juega con el ratón y sigue las instrucciones del propio juego."},
+{"id": "papas-freezeria", "title": "Papa’s Freezeria", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-freezeria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Empiezas un trabajo tranquilo en una heladería de una isla tropical, pero todo se complica cuando los fieles clientes de Papa Louie llegan a la isla de vacaciones. En esta entrega veraniega de la serie añades ingredientes, mezclas siropes y helado, pones los toppings y sirves los exclusivos helados de Freezeria a los clientes que esperan. Se juega con el ratón y sigue las instrucciones del propio juego."},
+{"id": "papas-hot-doggeria", "title": "Papa’s Hot Doggeria", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-hot-doggeria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Te encargas del puesto de perritos calientes del estadio Griller Stadium, con el mejor asiento de la casa: detrás del mostrador. Asas perritos y salchichas, añades ingredientes y salsas, sirves bebidas y haces palomitas para todos los aficionados del partido. Se juega con el ratón y sigue las instrucciones del propio juego."},
+{"id": "papas-pancakeria", "title": "Papa’s Pancakeria", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-pancakeria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Ayudas a Prudence y Cooper a llevar Papa’s Pancakeria: cocinas y apilas tortitas, tostadas francesas y gofres, con nuevos retos al apilar, colocar toppings y echar el sirope. Después de cada día llega el gran Foodini con su concurso itinerante de minijuegos: solo acepta los tickets especiales que ganas durante la jornada, tiene siete juegos distintos y cada ticket te da la oportunidad de conseguir premios únicos. También se estrena la estación de bebidas desbloqueable, que añade más reto a hacer varias cosas a la vez. Se juega con el ratón y sigue las instrucciones del propio juego."},
+{"id": "papas-taco-mia", "title": "Papa’s Taco Mia!", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-taco-mia.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Papa Louie abre un nuevo restaurante de tacos y te pone al mando. Ayudas a Mitch y Maggie a tomar pedidos, cocinar las carnes y montar los tacos. Desbloquea más de una docena de ingredientes y salsas a medida que subes de rango, y prepara el taco perfecto para clientes nuevos y de siempre. Compra mejoras para tu tienda con las propinas y tu paga semanal, y afronta el reto extra de servir a los exigentes clientes «Closer» al final de cada día. Si impresionas a la nueva crítica gastronómica, ganas un Lazo Azul que te da mejores propinas. Además puedes conseguir hasta 60 insignias por logros como usar ciertos ingredientes, sacar buenas puntuaciones en cada estación o servir a ciertos clientes. Se juega con el ratón y sigue las instrucciones del propio juego."},
+{"id": "papas-sushiria", "title": "Papa’s Sushiria", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-sushiria.jpg", "ver": "1.0.1 (diciembre de 2016)", "desc": "Cortas y sirves el mejor sushi de la ciudad. Empiezas a trabajar en el nuevo restaurante de Papa en Sakura Bay, donde preparas rollos de sushi y té de burbujas para tus excéntricos clientes. Desbloquea más de 140 ingredientes para todo tipo de combinaciones a lo largo de 12 temporadas festivas. El nuevo sistema de ropa te deja crear los atuendos festivos de tus trabajadores, combinando colores y estilos para subir tu Espíritu Festivo y ganar más propinas. Se juega con el ratón y sigue las instrucciones del propio juego."},
+{"id": "papas-scooperia", "title": "Papa’s Scooperia", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-scooperia.jpg", "ver": "1.0.2 (agosto de 2018)", "desc": "Sirves deliciosos helados con galletas en Papa’s Scooperia. Tu viaje turístico a la gran ciudad se corta cuando pierdes todo tu dinero y tus pertenencias. Atrapado en Oniontown sin dinero para volver a casa, Papa Louie te propone una solución: quedarte y llevar su nueva heladería. Se juega con el ratón y sigue las instrucciones del propio juego."},
+{"id": "papas-pastaria", "title": "Papa’s Pastaria", "meta": "Estrategia · Flipline Studios", "img": "thumbs/papas-pastaria.jpg", "ver": "2.0 (marzo de 2014)", "desc": "Viaja a Portallini y empieza tu carrera como chef de pasta. Te encargas de Papa’s Pastaria: tomas pedidos, cueces los fideos, añades salsas y toppings y tuestas el pan para preparar el plato de pasta perfecto. Como novedad de la serie, abres el comedor del restaurante y contratas a un camarero que te ayude en las jornadas ajetreadas. Al subir de nivel consigues nuevos toppings, conoces a nuevos clientes y vives las estaciones cambiantes del pueblo. Se juega con el ratón y sigue las instrucciones del propio juego."}
 ];
 var AVS=['🍗','🥧','🍔','🍕','🧁','🦊','🐱','🐼','🚀','⭐','🎮','👑'];
 var COLS=['#e8372c','#ff8a1f','#ffc83d','#3fbf6b','#2fa8e0','#7b5cff','#e05cb4','#8d6e63'];
@@ -194,7 +249,7 @@ function startGame(){
     var pl=r.createPlayer();stage.innerHTML='';stage.appendChild(pl);
     var api=pl.ruffle?pl.ruffle():pl;
     timer=setInterval(function(){snapshot();schedulePush()},3000);
-    return fetch(game.id+'.swf').then(function(x){if(!x.ok)throw new Error('No se encuentra el archivo del juego');return x.arrayBuffer()}).then(function(b){return api.load({data:b})});
+    return fetch('games/'+game.id+'.swf').then(function(x){if(!x.ok)throw new Error('No se encuentra el archivo del juego');return x.arrayBuffer()}).then(function(b){return api.load({data:b})});
   }).catch(function(e){console.error(e);msg('No se pudo iniciar el juego. Detalle: '+((e&&e.message)||e)+(location.protocol==='file:'?' — Esta versión necesita estar en un hosting o servidor local; no funciona abriendo el archivo con doble clic.':''))});
 }
 function stopGame(){
@@ -207,32 +262,36 @@ window.addEventListener('pagehide',snapshot);
 document.addEventListener('visibilitychange',function(){if(document.hidden)snapshot()});
 
 /* --- Rutas --- */
+var ICO={'papas-wingeria':'🍗','papas-bakeria':'🥧','papas-burgeria':'🍔','papas-cheeseria':'🧀','papas-cupcakeria':'🧁','papas-pizzeria':'🍕','papas-donuteria':'🍩','papas-freezeria':'🍨','papas-hot-doggeria':'🌭','papas-pancakeria':'🥞','papas-taco-mia':'🌮','papas-sushiria':'🍣','papas-scooperia':'🍦','papas-pastaria':'🍝'};
 function renderGrid(){
-  var g=$('grid');g.innerHTML='';
+  var g=$('grid'),n=$('nav');g.innerHTML='';n.innerHTML='';$('gcount').textContent=GAMES.length;
+  var h=document.createElement('a');h.className='nbtn';h.href='#';h.dataset.id='';h.innerHTML='<i>🏠</i><span>Inicio</span>';n.appendChild(h);
   GAMES.forEach(function(x){
     var a=document.createElement('a');a.className='card';a.href='#'+x.id;
-    var t=document.createElement('div');t.className='thumb';
-    if(x.img)t.style.backgroundImage='url('+x.img+')';else{t.style.background='linear-gradient(135deg,#7b3fb0,#e8372c)';t.textContent=x.emoji}
-    var d=document.createElement('div');d.className='t';d.innerHTML='<b></b><small></small>';
-    d.firstChild.textContent=x.title;d.lastChild.textContent=x.meta;
-    a.appendChild(t);a.appendChild(d);g.appendChild(a);
+    var t=document.createElement('div');t.className='thumb';t.style.backgroundImage='url('+x.img+')';
+    var b=document.createElement('b');b.textContent=x.title;
+    a.appendChild(t);a.appendChild(b);g.appendChild(a);
+    var l=document.createElement('a');l.className='nbtn';l.href='#'+x.id;l.dataset.id=x.id;
+    var i=document.createElement('i');i.textContent=ICO[x.id]||'🎮';var sp=document.createElement('span');sp.textContent=x.title.replace('Papa’s ','');
+    l.appendChild(i);l.appendChild(sp);n.appendChild(l);
   });
 }
+function markNav(id){[].forEach.call($('nav').children,function(a){a.classList.toggle('on',a.dataset.id===id)})}
 function route(){
   var id=location.hash.slice(1),g=GAMES.filter(function(x){return x.id===id})[0];
-  if(game&&(!g||g.id!==game.id))stopGame();
-  game=g||null;document.body.classList.toggle('playing',!!g);
+  var prev=game;game=g||null;document.body.classList.toggle('playing',!!g);
+  if(prev&&(!g||g.id!==prev.id)){game=prev;try{stopGame()}catch(e){console.error(e)}game=g||null}
   if(g){$('gtitle').textContent=g.title;$('gdesc').textContent=g.desc;var dl=$('gdl');dl.innerHTML='';[['Desarrollador','Flipline Studios'],['Categoría','Estrategia'],['Versión',g.ver],['Tamaño',g.size||'640 × 480'],['Control','Ratón']].forEach(function(r){var a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=r[1];dl.appendChild(a);dl.appendChild(b)});showCover()}
-  window.scrollTo(0,0);
+  markNav(id);window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 
 /* --- Perfiles --- */
 var dlg=$('dlg'),editing=null,selAv=AVS[0],selCol=COLS[0];
 function renderChip(){
-  var c=$('chip'),p=cur();c.innerHTML='<span></span><span></span>';
-  if(p){av(p,c.firstChild);c.lastChild.textContent=p.name}
-  else{c.firstChild.className='av';c.firstChild.textContent='👤';c.firstChild.style.background='#4a2a7a';c.lastChild.textContent='Crear perfil'}
+  var p=cur(),a=$('pav');
+  if(p){a.textContent=p.emoji;a.style.background=p.color;$('pname').textContent=p.name;$('chip').textContent='Cambiar perfil'}
+  else{a.textContent='👤';a.style.background='#e8e0fb';$('pname').textContent='Sin perfil';$('chip').textContent='Crear perfil'}
 }
 function openDlg(){
   if(!P.list.length){editProfile(null)}else{showList()}
@@ -363,9 +422,14 @@ if(FBC){
   window.addEventListener('pagehide',push);
 }
 
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href="#"]');
+  if(a){e.preventDefault();if(location.hash){try{history.pushState(null,'',location.pathname+location.search)}catch(x){location.hash=''}}route()}
+});
 renderGrid();renderChip();route();
 if(!P.list.length)openDlg();
 })();
+
 </script>
 </body>
 </html>
